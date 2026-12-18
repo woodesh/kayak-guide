@@ -1,10 +1,13 @@
 import { DocsThemeConfig } from "nextra-theme-docs";
 
+import { CaseFolderPreview } from "@/components/CaseFolderPreview";
 import { Footer } from "@/components/Footer";
 import { Head } from "@/components/Head";
 import { NavbarActions } from "@/components/NavbarActions";
+import { OpinionStructurePreview } from "@/components/OpinionStructurePreview";
 import { PageMain } from "@/components/PageMain";
 import { PageTitle } from "@/components/PageTitle";
+import { Prompt } from "@/components/Prompt";
 import { ScrollArea, ScrollBar } from "@/components/ScrollArea";
 import { Toc } from "@/components/Toc";
 import { Typewriter } from "@/components/Typewriter";
@@ -13,7 +16,7 @@ import { KayakLogo } from "@/icons/KayakLogo";
 const config: DocsThemeConfig = {
   logo: <KayakLogo />,
   darkMode: false,
-  // ink #7132f5 (light) / ink-light #9e70ff (dark)
+  // Kayak brand purple #7132f5 (light) / #9e70ff (dark)
   color: {
     hue: 259,
     saturation: { light: 91, dark: 100 },
@@ -42,6 +45,9 @@ const config: DocsThemeConfig = {
   main: PageMain,
   components: {
     h1: PageTitle,
+    Prompt,
+    OpinionStructurePreview,
+    CaseFolderPreview,
     ScrollArea,
     ScrollBar,
     // Link colours live in globals.css; this only opens external links in a

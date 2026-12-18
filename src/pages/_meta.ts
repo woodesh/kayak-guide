@@ -36,48 +36,72 @@ export default {
       timestamp: false,
     },
   },
-  "--- START": {
-    title: "快速上手",
+  "--- GUIDE": {
+    title: "入门指南",
     type: "separator",
   },
-  start: {
-    title: "快速上手",
+  guide: {
+    title: "入门指南",
     display: "children",
   },
-  "+++ Workflows": {
+  "+++ Legal": {
     title: "",
     type: "separator",
   },
-  "--- WORKFLOWS": {
-    title: "办案全流程",
+  "--- LEGAL": {
+    title: "核心办案用法",
     type: "separator",
   },
-  workflows: {
-    title: "办案全流程",
+  legal: {
+    title: "核心办案用法",
     display: "children",
   },
-  "+++ Recipes": {
+  "+++ Connect": {
     title: "",
     type: "separator",
   },
-  "--- RECIPES": {
-    title: "实战案例库",
+  "--- CONNECT": {
+    title: "效率与连接",
     type: "separator",
   },
-  recipes: {
-    title: "实战案例库",
+  connect: {
+    title: "效率与连接",
     display: "children",
   },
-  "+++ Manual": {
+  "+++ Scenarios": {
     title: "",
     type: "separator",
   },
-  "--- MANUAL": {
-    title: "参考手册",
+  "--- SCENARIOS": {
+    title: "实战场景速查",
     type: "separator",
   },
-  manual: {
-    title: "参考手册",
+  scenarios: {
+    title: "实战场景速查",
+    display: "children",
+  },
+  "+++ Account": {
+    title: "",
+    type: "separator",
+  },
+  "--- ACCOUNT": {
+    title: "账号与费用",
+    type: "separator",
+  },
+  account: {
+    title: "账号与费用",
+    display: "children",
+  },
+  "+++ Support": {
+    title: "",
+    type: "separator",
+  },
+  "--- SUPPORT": {
+    title: "安全、帮助与合规",
+    type: "separator",
+  },
+  support: {
+    title: "安全、帮助与合规",
     display: "children",
   },
 };

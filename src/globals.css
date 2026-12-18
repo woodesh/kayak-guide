@@ -63,6 +63,9 @@ blockquote,
 article blockquote {
   border-left-color: rgb(var(--outline-subtle)) !important;
   color: rgb(var(--secondary)) !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  line-height: 1.85 !important;
 }
 
 blockquote p,
@@ -76,18 +79,13 @@ article blockquote p {
 /* Mermaid Diagrams Polish: 优雅轻量卡片、柔和背景与抗截断排版             */
 /* =================================================================== */
 
-/* 图表容器上下增加充足的呼吸间距 */
+/* 图表容器上下增加充足的呼吸间距（仅限 Mermaid 图表，不影响常规图标） */
 .nextra-content main div:has(> svg.flowchart),
 .nextra-content main div:has(> svg[role*="graphics-document"]),
 .nextra-content main div:has(> svg[id^="mermaid"]),
-.nextra-content main div:has(> svg[id^="R"]),
-.nextra-content main div:has(> svg[id^="m-"]),
-.nextra-content main div:has(> svg),
 .nextra-content main svg.flowchart,
 .nextra-content main svg[role*="graphics-document"],
-.nextra-content main svg[id^="mermaid"],
-.nextra-content main svg[id^="R"],
-.nextra-content main svg[id^="m-"] {
+.nextra-content main svg[id^="mermaid"] {
   margin-top: 2.25rem !important;
   margin-bottom: 2.75rem !important;
 }
@@ -597,7 +595,7 @@ html:has(.nextra-nav-container input[type="search"]:focus)
 
 /* Active page */
 .nextra-sidebar-container a._bg-primary-100 {
-  @apply !text-ink dark:!text-ink-light;
+  @apply !font-semibold !text-ink dark:!text-ink-light;
 }
 
 /* Section labels (the `--- Title` separators in _meta.ts) */
@@ -670,12 +668,16 @@ html:has(.nextra-nav-container input[type="search"]:focus)
  * (Nextra ships bold 36/30/24px headings and slate body text.)
  */
 .nextra-content main {
-  /* Satoshi's 400 cut reads thin at body size; 500 matches the sidebar */
-  @apply text-base font-medium leading-[1.625rem] !text-primary/75;
+  /* Comfortable CJK reading weight & generous line-height */
+  @apply text-base font-normal leading-[1.875rem] !text-primary/80;
 }
 
 .nextra-content main :is(h1, h2, h3, h4, h5, h6, strong) {
   @apply !text-primary;
+}
+
+.nextra-content main strong {
+  @apply font-semibold;
 }
 
 .nextra-content main :is(h1, h2, h3, h4, h5, h6) {
@@ -709,11 +711,11 @@ html:has(.nextra-nav-container input[type="search"]:focus)
 }
 
 .nextra-content main p {
-  @apply !leading-[1.625rem];
+  @apply !leading-[1.875rem];
 }
 
 .nextra-content main :is(p, ul, ol):not(:first-child) {
-  @apply !mt-4;
+  @apply !mt-5;
 }
 
 .nextra-content main .ink-page-title + :is(p, ul, ol) {
@@ -721,7 +723,7 @@ html:has(.nextra-nav-container input[type="search"]:focus)
 }
 
 .nextra-content main li {
-  @apply !my-1.5;
+  @apply !my-2.5 !leading-[1.875rem];
 }
 
 /* "Last updated on …" — left-aligned under a hairline */
@@ -1020,7 +1022,7 @@ html:has(.nextra-nav-container input[type="search"]:focus)
  * dividers (no column rules) inside a rounded subtle border; no zebra striping.
  */
 .nextra-content main table {
-  @apply !mt-6 w-full border-separate border-spacing-0 rounded-2xl border border-outline-subtle text-sm leading-5;
+  @apply !mt-6 w-full border-separate border-spacing-0 rounded-2xl border border-outline-subtle text-sm leading-[1.75];
 }
 
 /* Full content width on desktop (Nextra makes tables display:block, which
@@ -1028,6 +1030,10 @@ html:has(.nextra-nav-container input[type="search"]:focus)
 @media (min-width: 768px) {
   .nextra-content main table {
     @apply !table;
+  }
+
+  .nextra-content main table :is(th, td):first-child {
+    min-width: 7.5rem;
   }
 }
 
@@ -1037,7 +1043,7 @@ html:has(.nextra-nav-container input[type="search"]:focus)
 
 .nextra-content main table :is(th, td) {
   /* Only a bottom rule per row (Nextra draws a full grid) */
-  @apply !m-0 !border-x-0 !border-b !border-t-0 !border-outline-subtle !px-4 !py-3 text-left align-middle;
+  @apply !m-0 !border-x-0 !border-b !border-t-0 !border-outline-subtle !px-4 !py-3.5 text-left align-middle;
 }
 
 .nextra-content main table tr:last-child > td {

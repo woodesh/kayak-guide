@@ -4,44 +4,27 @@ import { KayakLogo } from "@/icons/KayakLogo";
 
 const navColumns = [
   {
-    title: "实务指引",
+    title: "入门与办案",
     links: [
-      { label: "认识 Kayak 架构", href: "/start/01-what-is-kayak" },
-      { label: "安装与环境配置", href: "/start/02-installation-setup" },
-      {
-        label: "案卷数字化与证据链",
-        href: "/workflows/case-prep/01-case-file-organization",
-      },
-      {
-        label: "迟延履行利息计算",
-        href: "/workflows/execution-audit/08-interest-calculation",
-      },
-      { label: "实战案例库", href: "/recipes" },
+      { label: "简介：认识 Kayak", href: "/guide/overview" },
+      { label: "下载、安装与初始化", href: "/guide/install" },
+      { label: "法律意见书", href: "/legal/legal-opinion" },
+      { label: "意见书封面与品牌定制", href: "/legal/opinion-branding" },
+      { label: "查企业与财产线索（限时免费）", href: "/legal/company-check" },
+      { label: "微信连接远程办案", href: "/connect/wechat" },
     ],
   },
   {
-    title: "参考手册",
+    title: "账号、安全与合规",
     links: [
-      {
-        label: "人工智能使用规范",
-        href: "/manual/03-supreme-court-ai-compliance",
-      },
-      {
-        label: "执行事务插件 (legal-agent)",
-        href: "/start/04-plugin-activation",
-      },
-      {
-        label: "工具与技能使用说明",
-        href: "/manual/02-mcp-tools-and-skills",
-      },
-      {
-        label: "法律工程 Prompt 速查",
-        href: "/manual/01-legal-prompt-cheatsheet",
-      },
-      { label: "常见问题与排错指南", href: "/manual/04-troubleshooting-faq" },
+      { label: "机构钱包与自主充值", href: "/account/wallet-and-topup" },
+      { label: "用量查看、发票与报销", href: "/account/usage-and-invoice" },
+      { label: "数据安全与隐私保护", href: "/support/data-security" },
+      { label: "常见问题与排障", href: "/support/faq" },
+      { label: "最高法人工智能使用规范", href: "/support/ai-compliance" },
       {
         label: "知识产权与软件使用声明",
-        href: "/manual/05-intellectual-property",
+        href: "/support/intellectual-property",
       },
     ],
   },
@@ -57,7 +40,7 @@ export const Footer = () => {
             <KayakLogo />
             <p className="max-w-sm text-sm leading-relaxed text-secondary">
               面向法律工作者的 Kayak
-              操作指南，涵盖材料整理、研究计算、企业资料查询和文书交付。
+              使用说明书——本地优先，数据自主，隐私可控，陪您高效完成案卷整理、检索计算与规范文书交付。
             </p>
           </div>
 
@@ -87,7 +70,7 @@ export const Footer = () => {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-outline-subtle pt-6 text-xs text-secondary sm:flex-row">
           <span>© {new Date().getFullYear()} Kayak 开发者及相关权利人</span>
           <span className="text-secondary/70">
-            使用前确认权限 采用前核对结果
+            本地优先 · 数据自主 · 隐私可控
           </span>
         </div>
       </div>

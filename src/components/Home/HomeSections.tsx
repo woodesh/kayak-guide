@@ -57,34 +57,34 @@ const starterGuides: {
   icon: IconName;
 }[] = [
   {
-    title: "认识 Kayak 架构",
-    description: "认识桌面工具、执行事务插件与外部查询服务",
-    href: "/start/01-what-is-kayak",
+    title: "简介：认识 Kayak",
+    description: "1 分钟了解它能帮您干什么，以及和普通 AI 聊天的区别",
+    href: "/guide/overview",
     icon: "layers",
   },
   {
-    title: "安装与环境配置",
-    description: "macOS / Windows 客户端初始化与本地工作区准备",
-    href: "/start/02-installation-setup",
+    title: "下载、安装与初始化",
+    description: "macOS / Windows 安装、安全软件放行与初次沙盒初始化",
+    href: "/guide/install",
     icon: "server",
   },
   {
-    title: "登录、思考强度与额度",
-    description: "设备授权登录、任务思考强度调节与额度管理",
-    href: "/start/03-model-account",
-    icon: "zap",
-  },
-  {
-    title: "核心插件与自动启用",
-    description: "出厂内置执行能力自动启用，企查查外部数据接入",
-    href: "/start/04-plugin-activation",
-    icon: "scale",
-  },
-  {
-    title: "完成首个法律任务",
-    description: "从一个明确的诉求目标开始执行办案流程",
-    href: "/start/basics/05-first-legal-task",
+    title: "界面与新建任务",
+    description: "看懂主界面、调节思考强度，一句话跑通第一个任务",
+    href: "/guide/quickstart",
     icon: "rocket",
+  },
+  {
+    title: "看结果与保存文件",
+    description: "用原生附件卡片保存成品，点击法条引用核对原文",
+    href: "/guide/results",
+    icon: "fileText",
+  },
+  {
+    title: "数据安全与隐私保护",
+    description: "本地优先、数据自主、隐私可控与国家网信办合规备案",
+    href: "/support/data-security",
+    icon: "shield",
   },
 ];
 
@@ -113,73 +113,70 @@ export const GetStarted = () => (
 );
 
 /* ------------------------------------------------------------------ */
-/* 2. Build on Kayak (3 columns with hairline dividers & pills)        */
+/* 2. Core Legal Workflows (3 columns with hairline dividers & pills)  */
 /* ------------------------------------------------------------------ */
 
 const useCases: {
   title: string;
   description: string;
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; badge?: string }[];
 }[] = [
   {
-    title: "案卷数字化与分析",
-    description: "材料梳理、OCR 与证据链智能映射",
+    title: "法律意见书与封面设计",
+    description: "法律意见书、本所专属封面封底与规范文书交付",
     links: [
       {
-        label: "案卷电子化归档",
-        href: "/workflows/case-prep/01-case-file-organization",
+        label: "法律意见书",
+        href: "/legal/legal-opinion",
       },
       {
-        label: "主张与证据对应",
-        href: "/workflows/case-prep/07-claim-evidence-mapping",
+        label: "意见书封面与品牌定制",
+        href: "/legal/opinion-branding",
       },
       {
-        label: "法规与案例原文查阅",
-        href: "/workflows/case-prep/02-browser-law-search",
+        label: "写文书、调查令与法院稿",
+        href: "/legal/legal-documents",
+      },
+      {
+        label: "微信连接远程办案",
+        href: "/connect/wechat",
       },
     ],
   },
   {
-    title: "企业资料与金额核对",
-    description: "核对企业关系、计息口径和案款分配条件",
+    title: "理案卷与查依据",
+    description: "整理卷宗、回单去重、查法规与看类案",
     links: [
       {
-        label: "迟延利息计算",
-        href: "/workflows/execution-audit/08-interest-calculation",
+        label: "整理案卷与对流水",
+        href: "/legal/files-and-evidence",
       },
       {
-        label: "企查查企业资料",
-        href: "/workflows/execution-audit/13-qcc-enterprise-data",
+        label: "查法规与看类案",
+        href: "/legal/law-and-cases",
       },
       {
-        label: "财产调查令清单",
-        href: "/workflows/execution-audit/10-investigation-order",
-      },
-      {
-        label: "财产线索综合分析",
-        href: "/workflows/execution-audit/06-enforcement-analysis",
+        label: "终本恢复与执行推进",
+        href: "/legal/enforcement-plan",
       },
     ],
   },
   {
-    title: "成果起草与交付",
-    description: "普通文书、双版本意见书与机构资料设置",
+    title: "查线索与算案款",
+    description: "穿透企业线索、精算利息与案款分配",
     links: [
       {
-        label: "普通法律文书",
-        href: "/workflows/document-delivery/09-legal-documents",
+        label: "财产线索插件",
+        badge: "限时免费",
+        href: "/legal/company-check",
       },
       {
-        label: "双版本法律意见书",
-        href: "/workflows/document-delivery/11-legal-opinion-dual",
+        label: "算利息与案款分配",
+        href: "/legal/interest-and-money",
       },
       {
-        label: "意见书机构品牌设置",
-        href: "/workflows/document-delivery/12-firm-branding-customization",
-      },
-      {
-        label: "合规与安全边界",
-        href: "/workflows/execution-audit/14-enterprise-investigation-boundaries",
+        label: "按角色挑一句话指令",
+        href: "/scenarios/quick-prompts",
       },
     ],
   },
@@ -199,13 +196,18 @@ export const BuildOnInk = () => (
           {description}
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
-          {links.map(({ label, href }) => (
+          {links.map(({ label, href, badge }) => (
             <SmartLink
               key={href}
               href={href}
-              className="inline-flex items-center rounded-full bg-container px-3.5 py-1.5 text-[13px] font-semibold !text-primary transition-colors hover:bg-container-2"
+              className="inline-flex items-center gap-1.5 rounded-full bg-container px-3.5 py-1.5 text-[13px] font-semibold !text-primary transition-colors hover:bg-container-2"
             >
-              {label}
+              <span>{label}</span>
+              {badge ? (
+                <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-emerald-700 dark:text-emerald-300">
+                  {badge}
+                </span>
+              ) : null}
             </SmartLink>
           ))}
         </div>
@@ -215,56 +217,58 @@ export const BuildOnInk = () => (
 );
 
 /* ------------------------------------------------------------------ */
-/* 3. Tools & Infrastructure (6 horizontal cards)                     */
+/* 3. Featured Capabilities (6 horizontal cards)                      */
 /* ------------------------------------------------------------------ */
 
 const tools: {
   title: string;
+  badge?: string;
   description: string;
   href: string;
   icon: IconName;
 }[] = [
   {
-    title: "利息计算与付款核对",
-    description: "明确依据、期间、还款和抵扣口径后计算",
-    href: "/workflows/execution-audit/08-interest-calculation",
-    icon: "calculator",
-  },
-  {
-    title: "企查查数据关联穿透",
-    description: "使用已授权服务核对企业身份和关联记录",
-    href: "/workflows/execution-audit/13-qcc-enterprise-data",
-    icon: "database",
-  },
-  {
-    title: "财产调查令清单生成",
-    description: "区分申请书、套件及地区母版适用范围",
-    href: "/workflows/execution-audit/10-investigation-order",
+    title: "法律意见书",
+    description: "签约前发咨询版（自动附报价），付费后发专业版深度交付",
+    href: "/legal/legal-opinion",
     icon: "fileText",
   },
   {
-    title: "材料读取与归档",
-    description: "整理可读取内容，复核识别结果和重复凭证",
-    href: "/workflows/case-prep/01-case-file-organization",
+    title: "意见书封面与品牌定制",
+    description: "零门槛定制本所封面封底、律师简介、内页色板与报价",
+    href: "/legal/opinion-branding",
     icon: "layers",
   },
   {
-    title: "执行文书起草",
-    description: "执行异议、恢复执行申请、追加被执行人",
-    href: "/workflows/document-delivery/09-legal-documents",
-    icon: "scale",
+    title: "财产线索插件",
+    badge: "限时免费",
+    description: "机构开通免配密钥，30 余项企业与执行线索查询",
+    href: "/legal/company-check",
+    icon: "database",
   },
   {
-    title: "法规与案例检索",
-    description: "查阅原文、核对适用时间及案件事实差异",
-    href: "/workflows/case-prep/02-browser-law-search",
-    icon: "search",
+    title: "微信连接远程办案",
+    description: "扫码绑定案件，手机发材料、文书自动回传微信",
+    href: "/connect/wechat",
+    icon: "zap",
+  },
+  {
+    title: "迟延利息与案款精算",
+    description: "按法释〔2014〕8号分段核算，导出带公式 Excel",
+    href: "/legal/interest-and-money",
+    icon: "calculator",
+  },
+  {
+    title: "机构钱包与开票报销",
+    description: "机构额度与个人余额双轨扣费，在线充值与开票指引",
+    href: "/account/wallet-and-topup",
+    icon: "shield",
   },
 ];
 
 export const Tools = () => (
   <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-    {tools.map(({ title, description, href, icon }) => (
+    {tools.map(({ title, badge, description, href, icon }) => (
       <SmartLink
         key={href}
         href={href}
@@ -275,8 +279,13 @@ export const Tools = () => (
       >
         <IconBadge name={icon} />
         <span className="min-w-0">
-          <span className="block text-sm font-semibold leading-5 !text-primary">
-            {title}
+          <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold leading-5 !text-primary">
+            <span>{title}</span>
+            {badge ? (
+              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold leading-none text-emerald-700 dark:text-emerald-300">
+                {badge}
+              </span>
+            ) : null}
           </span>
           <span className="mt-1 block text-[13px] font-medium leading-5 !text-secondary">
             {description}
@@ -306,23 +315,23 @@ export const LegalAgentBanner = () => {
       <div className="legal-agent-banner__layout">
         <div className="relative min-w-0 max-w-xl">
           <div className="text-2xl font-semibold !text-primary sm:text-3xl">
-            <Typewriter text="Kayak 法律助手实战指南" />
+            <Typewriter text="本地优先，数据自主，隐私可控" />
           </div>
           <div className="mt-3 text-sm font-medium leading-relaxed !text-primary/70">
-            把材料整理、研究、计算和文书制作放进同一项任务。开始前确认权限与数据处理范围，采用结果前核对原文、金额和实际文件。
+            原始案卷与历史对话均留在您自己的电脑，平台不建立用户对话档案；底层模型已完成国家网信办备案，面向高敏感机构支持私有化部署。
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <SmartLink
-              href="/start/01-what-is-kayak"
+              href="/support/data-security"
               className="inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold !text-background transition-opacity hover:opacity-85"
             >
-              了解功能与使用条件
+              查看数据安全保障
             </SmartLink>
             <SmartLink
-              href="/manual/03-supreme-court-ai-compliance"
+              href="/support/ai-compliance"
               className="inline-flex items-center rounded-full bg-container px-5 py-2.5 text-sm font-semibold !text-primary transition-colors hover:bg-container-2"
             >
-              人工智能使用规范
+              最高法 AI 使用规范
             </SmartLink>
           </div>
         </div>
@@ -348,29 +357,20 @@ export const BuilderProgram = LegalAgentBanner;
 /* ------------------------------------------------------------------ */
 
 const resources: { label: string; href: string; icon: IconName }[] = [
-  { label: "快速上手", href: "/start", icon: "rocket" },
-  { label: "办案全流程", href: "/workflows", icon: "layers" },
-  { label: "实战案例库", href: "/recipes", icon: "fileText" },
+  { label: "入门指南", href: "/guide/overview", icon: "rocket" },
+  { label: "按角色一句话速查", href: "/scenarios/quick-prompts", icon: "code" },
   {
-    label: "人工智能使用规范",
-    href: "/manual/03-supreme-court-ai-compliance",
-    icon: "shield",
+    label: "高频完整案例演练",
+    href: "/scenarios/case-walkthroughs",
+    icon: "fileText",
   },
   {
-    label: "法律实务指令速查",
-    href: "/manual/01-legal-prompt-cheatsheet",
-    icon: "code",
+    label: "账号激活与费用",
+    href: "/account/wallet-and-topup",
+    icon: "layers",
   },
-  {
-    label: "核心办案工具箱",
-    href: "/manual/02-mcp-tools-and-skills",
-    icon: "shield",
-  },
-  {
-    label: "常见问题 FAQ",
-    href: "/manual/04-troubleshooting-faq",
-    icon: "help",
-  },
+  { label: "常见问题与排障", href: "/support/faq", icon: "help" },
+  { label: "帮助与问题反馈", href: "/support/feedback", icon: "shield" },
 ];
 
 export const Resources = () => (
