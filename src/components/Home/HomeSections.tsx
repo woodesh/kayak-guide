@@ -58,7 +58,7 @@ const starterGuides: {
 }[] = [
   {
     title: "简介：认识 Kayak",
-    description: "1 分钟了解它能帮您干什么，以及和普通 AI 聊天的区别",
+    description: "1 分钟了解它能帮您处理哪些办案工作，以及和普通 AI 聊天的区别",
     href: "/guide/overview",
     icon: "layers",
   },
@@ -175,7 +175,7 @@ const useCases: {
         href: "/legal/interest-and-money",
       },
       {
-        label: "按角色挑一句话指令",
+        label: "按角色场景速查",
         href: "/scenarios/quick-prompts",
       },
     ],
@@ -358,7 +358,7 @@ export const BuilderProgram = LegalAgentBanner;
 
 const resources: { label: string; href: string; icon: IconName }[] = [
   { label: "入门指南", href: "/guide/overview", icon: "rocket" },
-  { label: "按角色一句话速查", href: "/scenarios/quick-prompts", icon: "code" },
+  { label: "按角色场景速查", href: "/scenarios/quick-prompts", icon: "code" },
   {
     label: "高频完整案例演练",
     href: "/scenarios/case-walkthroughs",
