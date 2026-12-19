@@ -33,35 +33,32 @@ const FolderIcon = ({ className }: { className?: string }) => (
 
 export const CaseFolderPreview = () => (
   <div className="my-6 overflow-hidden rounded-2xl border border-outline-subtle bg-background">
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-subtle bg-container/40 px-5 py-3.5 dark:bg-container/70">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-subtle bg-container/40 px-5 py-3 dark:bg-container/70">
       <div className="flex min-w-0 items-center gap-2.5">
         <FolderIcon className="size-4 shrink-0 text-primary" />
-        <span className="truncate text-sm font-semibold text-primary">
+        <span className="truncate text-sm font-semibold leading-5 text-primary">
           甲公司诉乙公司货款纠纷
         </span>
       </div>
-      <span className="shrink-0 text-xs text-secondary">本机案件专属目录</span>
+      <span className="shrink-0 text-xs leading-4 text-secondary">
+        本机案件专属目录
+      </span>
     </div>
 
-    <div className="divide-y divide-outline-subtle/70 px-5 py-1.5">
+    <div className="divide-y divide-outline-subtle/70 px-5 py-1">
       {SUBFOLDERS.map((folder) => (
-        <div
-          key={folder.name}
-          className="flex items-start gap-3 py-3.5 pl-2 sm:pl-4"
-        >
-          <FolderIcon className="mt-0.5 size-4 shrink-0 text-secondary" />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-semibold text-primary">
-                {folder.name}
-              </span>
-              <span className="rounded-full border border-outline-subtle bg-container/50 px-2 py-0.5 text-[11px] font-medium text-secondary">
-                {folder.badge}
-              </span>
-            </div>
-            <div className="mt-1 text-[13.5px] leading-6 text-secondary">
-              {folder.desc}
-            </div>
+        <div key={folder.name} className="py-3.5 pl-2 sm:pl-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <FolderIcon className="size-4 shrink-0 text-secondary" />
+            <span className="text-sm font-semibold leading-5 text-primary">
+              {folder.name}
+            </span>
+            <span className="inline-flex items-center rounded-[5px] border border-outline-subtle bg-container/55 px-1.5 py-[2px] text-[11px] font-medium leading-[15px] text-secondary">
+              {folder.badge}
+            </span>
+          </div>
+          <div className="mt-1.5 pl-[26px] text-[13.5px] leading-6 text-secondary">
+            {folder.desc}
           </div>
         </div>
       ))}

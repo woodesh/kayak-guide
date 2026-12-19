@@ -81,7 +81,7 @@ export const Prompt = ({
           type="button"
           onClick={handleCopy}
           aria-label={copied ? "已复制提示词" : "复制提示词"}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline-subtle bg-background px-3 py-1 text-xs font-medium text-primary/80 transition-colors hover:border-outline hover:text-primary dark:bg-container"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-outline-subtle bg-background px-2.5 py-1 text-xs font-medium leading-4 text-primary/80 transition-colors hover:border-outline hover:text-primary dark:bg-container"
         >
           {copied ? (
             <>

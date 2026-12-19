@@ -21,7 +21,7 @@ export const KayakLogo: React.FC<KayakLogoProps> = ({
       <span className="text-lg font-bold tracking-tight text-primary">
         KAYAK
       </span>
-      <span className="ml-1.5 inline-flex items-center rounded-full bg-ink/10 px-2.5 py-0.5 text-xs font-semibold text-ink dark:bg-ink-light/15 dark:text-ink-light tracking-wide">
+      <span className="ml-1.5 inline-flex items-center rounded-md bg-ink/10 px-2 py-[3px] text-[11.5px] font-semibold leading-[15px] tracking-wide text-ink dark:bg-ink-light/15 dark:text-ink-light">
         法律版
       </span>
     </span>

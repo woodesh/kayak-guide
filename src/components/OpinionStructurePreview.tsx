@@ -227,10 +227,10 @@ export const OpinionStructurePreview = () => {
                 className="rounded-xl border border-dashed border-outline px-4 py-3"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[14px] font-semibold text-primary">
+                  <span className="text-[14px] font-semibold leading-5 text-primary">
                     {chapter.title}
                   </span>
-                  <span className="rounded-full border border-outline-subtle bg-container/60 px-2 py-0.5 text-[11px] font-medium text-secondary">
+                  <span className="inline-flex items-center rounded-[5px] border border-outline-subtle bg-container/55 px-1.5 py-[2px] text-[11px] font-medium leading-[15px] text-secondary">
                     可选
                   </span>
                 </div>

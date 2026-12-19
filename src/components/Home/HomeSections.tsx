@@ -204,7 +204,7 @@ export const BuildOnInk = () => (
             >
               <span>{label}</span>
               {badge ? (
-                <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-emerald-700 dark:text-emerald-300">
+                <span className="inline-flex items-center rounded-[5px] bg-emerald-500/12 px-1.5 py-[2px] text-[11px] font-semibold leading-[14px] text-emerald-700 dark:text-emerald-300">
                   {badge}
                 </span>
               ) : null}
@@ -282,7 +282,7 @@ export const Tools = () => (
           <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold leading-5 !text-primary">
             <span>{title}</span>
             {badge ? (
-              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold leading-none text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex items-center rounded-[5px] bg-emerald-500/12 px-1.5 py-[2px] text-[11px] font-semibold leading-[14px] text-emerald-700 dark:text-emerald-300">
                 {badge}
               </span>
             ) : null}
