@@ -59,7 +59,7 @@ export default function App({ Component, pageProps }: AppProps) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "Kayak 法律助手与执行事务实战指南",
+            name: "Kayak 法律版与执行事务实战指南",
             description:
               "介绍 Kayak 的材料整理、浏览器与电脑操作、执行事务、企业查询和文书交付，并说明配置条件与核对方法。",
             url: siteUrl,

@@ -95,7 +95,7 @@ const config: DocsThemeConfig = {
     content: (
       <a className="!text-white hover:!text-white/80" href="/">
         <Typewriter
-          text="Kayak 法律助手与执行事务实战指南"
+          text="Kayak 法律版与执行事务实战指南"
           prompt
           className="ink-banner-typer"
         />
